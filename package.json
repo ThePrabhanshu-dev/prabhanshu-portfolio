@@ -6,12 +6,19 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "preview": "node scripts/serve-export.mjs 4173",
+    "generate:resume": "node scripts/generate-resume.mjs",
+    "generate:og": "node scripts/generate-og-image.mjs",
+    "generate:icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.86.0",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "simple-icons": "^16.39.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
