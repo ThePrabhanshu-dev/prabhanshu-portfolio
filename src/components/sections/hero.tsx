@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Download, MapPin, Sparkles } from "lucide-react";
+import { ArrowDown, Download, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icon";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import { TypingText } from "@/components/ui/typing-text";
@@ -14,7 +14,7 @@ const fadeUp = {
   show: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, delay: 0.12 * i, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.7, delay: 0.12 * i, ease: [0.22, 0.9, 0.3, 1] as const },
   }),
 };
 
@@ -22,9 +22,16 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28 sm:pt-32"
+      className="paper-grain relative flex min-h-[100svh] items-center overflow-hidden pb-20 pt-32 sm:pt-36"
     >
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
+      {/* Soft editorial washes */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -left-32 top-10 h-[26rem] w-[26rem] rounded-full bg-[var(--lilac)] opacity-45 blur-[90px]" />
+        <div className="absolute -right-24 top-1/3 h-[22rem] w-[22rem] rounded-full bg-[var(--lime)] opacity-45 blur-[90px]" />
+        <div className="absolute bottom-0 left-1/3 h-[18rem] w-[18rem] rounded-full bg-[var(--forest)] opacity-[0.06] blur-[80px]" />
+      </div>
+
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
         {/* ---------------- Copy ---------------- */}
         <div className="relative z-10">
           <motion.div
@@ -32,13 +39,13 @@ export function Hero() {
             initial="hidden"
             animate="show"
             custom={0}
-            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-4 py-2 backdrop-blur-md"
+            className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[var(--rule)] bg-[var(--paper-card)] px-4 py-2"
           >
             <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_2px_rgba(52,211,153,0.75)]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2e9e5b] opacity-70" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#2e9e5b]" />
             </span>
-            <span className="text-[12px] font-semibold tracking-wide text-emerald-300">
+            <span className="text-[12px] font-semibold tracking-wide text-[var(--ink)]">
               {siteConfig.availability.status}
             </span>
           </motion.div>
@@ -48,42 +55,57 @@ export function Hero() {
             initial="hidden"
             animate="show"
             custom={1}
-            className="mb-3 text-sm font-medium tracking-wide text-slate-400 sm:text-base"
+            className="mb-2 script-text text-[2rem] leading-none sm:text-[2.6rem]"
           >
-            Hi, I&apos;m{" "}
-            <span className="font-semibold text-white">{siteConfig.name}</span>
+            Hi, I&apos;m
           </motion.p>
-
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={2}
-            className="mb-5 flex items-center gap-2 text-lg font-medium text-slate-300 sm:text-xl"
-          >
-            <Sparkles size={18} className="text-cyan-300" />
-            <span>
-              <TypingText words={TYPING_ROLES} />
-            </span>
-          </motion.div>
 
           <motion.h1
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            custom={3}
-            className="mb-6 text-[2.6rem] font-bold leading-[1.06] sm:text-6xl lg:text-[4.2rem]"
+            custom={2}
+            className="display-xl mb-6"
           >
-            Building Powerful{" "}
-            <span className="text-gradient">Digital Experiences</span> Through Code.
+            {siteConfig.name}
           </motion.h1>
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={3}
+            className="mb-6 flex items-center gap-2.5 text-[15px] font-medium text-[var(--ink-dim)] sm:text-lg"
+          >
+            <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[var(--lilac-deep)]" />
+            <span>
+              <TypingText words={TYPING_ROLES} />
+            </span>
+          </motion.div>
 
           <motion.p
             variants={fadeUp}
             initial="hidden"
             animate="show"
             custom={4}
-            className="mb-9 max-w-xl text-[15px] leading-relaxed text-muted sm:text-[17px]"
+            className="mb-6 max-w-xl font-display text-[1.35rem] font-medium leading-[1.25] text-[var(--ink)] sm:text-[1.75rem]"
+          >
+            Building powerful digital experiences{" "}
+            <span className="relative inline-block">
+              <span className="relative z-10">through code.</span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-1 z-0 h-[38%] rounded-sm bg-[var(--lilac)]"
+              />
+            </span>
+          </motion.p>
+
+          <motion.p
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={5}
+            className="mb-9 max-w-xl text-[15px] leading-relaxed text-[var(--ink-muted)] sm:text-[16px]"
           >
             {siteConfig.longDescription}
           </motion.p>
@@ -92,14 +114,23 @@ export function Hero() {
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            custom={5}
+            custom={6}
             className="flex flex-wrap items-center gap-3"
           >
             <MagneticButton
               href="#contact"
-              icon={<Sparkles size={16} />}
+              variant="lilac"
+              icon={<span aria-hidden="true">✦</span>}
             >
-              Explore My Work
+              Let&apos;s chat
+            </MagneticButton>
+
+            <MagneticButton
+              href="#projects"
+              variant="primary"
+              icon={<ArrowDown size={16} />}
+            >
+              Explore my work
             </MagneticButton>
 
             <MagneticButton
@@ -108,115 +139,151 @@ export function Hero() {
               icon={<Download size={16} />}
               ariaLabel="Download resume PDF"
             >
-              Download Resume
+              Resume
             </MagneticButton>
 
-            <MagneticButton
+            <a
               href={siteConfig.github}
               target="_blank"
               rel="noopener noreferrer"
-              variant="outline"
-              icon={<GithubIcon size={16} />}
-              ariaLabel="View GitHub profile"
+              aria-label="View GitHub profile"
+              className="grid h-11 w-11 place-items-center rounded-full border border-[var(--rule)] bg-[var(--paper-card)] text-[var(--ink)] transition hover:-translate-y-0.5 hover:border-[var(--ink)]"
             >
-              GitHub
-            </MagneticButton>
-
-            <MagneticButton
+              <GithubIcon size={17} />
+            </a>
+            <a
               href={siteConfig.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              variant="outline"
-              icon={<LinkedinIcon size={16} />}
-              ariaLabel="View LinkedIn profile"
+              aria-label="View LinkedIn profile"
+              className="grid h-11 w-11 place-items-center rounded-full border border-[var(--rule)] bg-[var(--paper-card)] text-[var(--ink)] transition hover:-translate-y-0.5 hover:border-[var(--ink)]"
             >
-              LinkedIn
-            </MagneticButton>
+              <LinkedinIcon size={17} />
+            </a>
           </motion.div>
 
           <motion.div
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            custom={6}
-            className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted"
+            custom={7}
+            className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-[var(--ink-muted)]"
           >
             <span className="inline-flex items-center gap-2">
-              <MapPin size={15} className="text-cyan-300" />
+              <MapPin size={14} className="text-[var(--forest-soft)]" />
               {siteConfig.location}
             </span>
-            <span className="hidden h-4 w-px bg-white/12 sm:block" />
+            <span className="hidden h-4 w-px bg-[var(--rule)] sm:block" />
             <span>{siteConfig.availability.detail}</span>
           </motion.div>
         </div>
 
-        {/* ---------------- 3D Profile Panel ---------------- */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9, rotateY: -18 }}
-          animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-          transition={{ duration: 1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto w-full max-w-[420px] lg:max-w-none"
-        >
-          <div className="relative aspect-square">
-            {/* Orbiting rings */}
-            <div className="absolute inset-[6%] rounded-full border border-blue-400/20 animate-spin-slow" />
-            <div className="absolute inset-[16%] rounded-full border border-purple-400/20 animate-spin-slow [animation-direction:reverse] [animation-duration:18s]" />
-            <div className="absolute inset-[26%] rounded-full border border-cyan-400/25" />
-
-            {/* Glow */}
-            <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.28),transparent_65%)] blur-2xl" />
-
-            {/* Glass avatar card */}
-            <div className="absolute inset-[14%] overflow-hidden rounded-[2rem] border border-white/12 bg-[linear-gradient(160deg,rgba(255,255,255,0.14),rgba(255,255,255,0.03))] shadow-[0_40px_90px_-30px_rgba(59,130,246,0.7)] backdrop-blur-2xl">
-              <div className="absolute inset-x-0 top-0 h-1/2 bg-[linear-gradient(180deg,rgba(255,255,255,0.16),transparent)]" />
-              <div className="relative flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
-                <div className="relative grid h-28 w-28 place-items-center rounded-full bg-[linear-gradient(140deg,#2563eb,#7c3aed_50%,#06b6d4)] shadow-[0_18px_50px_-16px_rgba(59,130,246,0.9)]">
-                  <span className="font-display text-4xl font-bold text-white">
+        {/* ---------------- Collage ---------------- */}
+        <div className="relative mx-auto w-full max-w-[520px] lg:max-w-none">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 0.9, 0.3, 1] }}
+            className="relative aspect-[4/4.4]"
+          >
+            {/* Portrait frame */}
+            <motion.figure
+              data-cursor="star"
+              animate={{ y: [0, -12, 0], rotate: [-3, -1.5, -3] }}
+              transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+              className="paper-frame absolute left-[4%] top-[2%] z-20 w-[54%] overflow-hidden"
+            >
+              <div className="relative aspect-[4/4.6] bg-[var(--paper-tint)]">
+                <div className="absolute inset-0 grid-bg opacity-60" />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[radial-gradient(circle_at_50%_32%,var(--lilac)_0%,transparent_62%)] opacity-80"
+                />
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-5 text-center">
+                  <span className="font-display text-[3.4rem] font-extrabold leading-none tracking-tight text-[var(--forest)]">
                     PS
                   </span>
-                  <span className="absolute inset-0 rounded-full ring-1 ring-inset ring-white/30" />
+                  <span className="script-text text-xl leading-tight">
+                    Prabhu
+                  </span>
+                  <span className="mt-1 rounded-full bg-[var(--forest)] px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-[var(--paper)]">
+                    .NET Developer
+                  </span>
                 </div>
-                <div>
-                  <p className="text-base font-semibold text-white">
-                    {siteConfig.professionalName}
-                  </p>
-                  <p className="text-xs uppercase tracking-[0.22em] text-cyan-300">
-                    {siteConfig.role}
-                  </p>
-                </div>
-                <p className="max-w-[15rem] text-[11px] leading-relaxed text-slate-400">
-                  {/* Replace this panel with a photograph by dropping an image
-                      into /public and swapping the monogram block below. */}
-                  Full-Stack .NET Developer building web apps, APIs and
-                  enterprise integrations.
+                {/* tape */}
+                <span className="absolute -left-3 top-4 h-6 w-16 -rotate-[18deg] bg-[var(--lime)]/80" />
+              </div>
+              <figcaption className="border-t border-[var(--rule-soft)] bg-[var(--paper-frame)] px-3 py-2 text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+                Developer · India
+              </figcaption>
+            </motion.figure>
+
+            {/* Code frame */}
+            <motion.figure
+              data-cursor="star"
+              animate={{ y: [0, 10, 0], rotate: [2.5, 4, 2.5] }}
+              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
+              className="paper-frame absolute right-[1%] top-[16%] z-10 w-[52%] overflow-hidden"
+            >
+              <div className="flex items-center gap-1.5 border-b border-[var(--rule-soft)] bg-[var(--paper-tint)] px-3 py-2">
+                <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
+                <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
+                <span className="h-2 w-2 rounded-full bg-[#28c840]" />
+                <span className="ml-2 font-mono text-[9px] text-[var(--ink-muted)]">
+                  Program.cs
+                </span>
+              </div>
+              <pre className="overflow-hidden bg-[var(--paper-frame)] px-4 py-3 font-mono text-[10px] leading-[1.7] text-[var(--ink-dim)]">
+                <code>
+                  <span className="text-[var(--lilac-deep)]">public</span>{" "}
+                  <span className="text-[var(--forest-soft)]">IActionResult</span>{" "}
+                  <span className="text-[var(--lilac-deep)]">Build</span>()
+                  {"\n"}{"{"}
+                  {"\n"}  <span className="text-[var(--ink-muted)]">{"// enterprise ready"}</span>
+                  {"\n"}  <span className="text-[var(--lilac-deep)]">return</span>{" "}
+                  <span className="text-[var(--forest-soft)]">Ok</span>(data);
+                  {"\n"}{"}"}
+                </code>
+              </pre>
+            </motion.figure>
+
+            {/* Stats frame */}
+            <motion.figure
+              data-cursor="star"
+              animate={{ y: [0, -9, 0], rotate: [-2, -3.5, -2] }}
+              transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+              className="paper-frame absolute bottom-[10%] left-[8%] z-30 w-[46%] overflow-hidden"
+            >
+              <div className="bg-[var(--forest)] px-5 py-4 text-[var(--paper)]">
+                <p className="font-display text-[2rem] font-extrabold leading-none">
+                  3<span className="text-[var(--lilac)]">+</span>
+                </p>
+                <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.18em] opacity-70">
+                  Years building
                 </p>
               </div>
-            </div>
+            </motion.figure>
 
-            {/* Floating tech chips */}
-            <motion.div
-              animate={{ y: [0, -14, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute left-0 top-[18%] rounded-2xl border border-white/12 bg-[#0b0f1e]/75 px-3.5 py-2 text-[11px] font-semibold text-cyan-300 backdrop-blur-xl"
+            {/* Stack frame */}
+            <motion.figure
+              data-cursor="star"
+              animate={{ y: [0, 11, 0], rotate: [3, 1.5, 3] }}
+              transition={{ duration: 8.5, repeat: Infinity, ease: "easeInOut", delay: 1.4 }}
+              className="paper-frame absolute bottom-0 right-[6%] z-20 w-[44%] overflow-hidden"
             >
-              ASP.NET Core
-            </motion.div>
-            <motion.div
-              animate={{ y: [0, 13, 0] }}
-              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
-              className="absolute bottom-[20%] right-0 rounded-2xl border border-white/12 bg-[#0b0f1e]/75 px-3.5 py-2 text-[11px] font-semibold text-purple-300 backdrop-blur-xl"
-            >
-              SQL Server
-            </motion.div>
-            <motion.div
-              animate={{ y: [0, -11, 0] }}
-              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
-              className="absolute bottom-[6%] left-[14%] rounded-2xl border border-white/12 bg-[#0b0f1e]/75 px-3.5 py-2 text-[11px] font-semibold text-blue-300 backdrop-blur-xl"
-            >
-              REST APIs
-            </motion.div>
-          </div>
-        </motion.div>
+              <div className="bg-[var(--lime)] px-4 py-3">
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--lime-ink)]">
+                  Stack
+                </p>
+                <p className="mt-1 font-display text-[13px] font-bold leading-snug text-[var(--lime-ink)]">
+                  C# · ASP.NET Core
+                  <br />
+                  SQL Server · REST
+                </p>
+              </div>
+            </motion.figure>
+          </motion.div>
+        </div>
       </div>
 
       {/* Scroll hint */}
@@ -226,11 +293,11 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.4, duration: 0.8 }}
-        className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-slate-500 transition hover:text-cyan-300 md:flex"
+        className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[var(--ink-muted)] transition hover:text-[var(--ink)] md:flex"
       >
         <span className="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
-        <span className="grid h-9 w-5 place-items-start rounded-full border border-white/15 p-1">
-          <span className="h-1.5 w-1 rounded-full bg-cyan-300 animate-scroll-hint" />
+        <span className="grid h-9 w-5 place-items-start rounded-full border border-[var(--rule)] p-1">
+          <span className="h-1.5 w-1 animate-scroll-hint rounded-full bg-[var(--ink)]" />
         </span>
       </motion.a>
     </section>

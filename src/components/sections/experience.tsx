@@ -9,7 +9,7 @@ import { experiences } from "@/lib/site-data";
 
 export function Experience() {
   return (
-    <Section id="experience">
+    <Section id="experience" className="bg-[var(--paper-card)]">
       <SectionHeading
         eyebrow="Professional Experience"
         title="Career Journey"
@@ -17,10 +17,10 @@ export function Experience() {
       />
 
       <div className="relative mx-auto max-w-4xl">
-        {/* Timeline spine */}
+        {/* Spine */}
         <div
           aria-hidden="true"
-          className="absolute left-[19px] top-2 bottom-2 w-px bg-[linear-gradient(180deg,transparent,rgba(59,130,246,0.7),rgba(139,92,246,0.7),rgba(34,211,238,0.5),transparent)] md:left-1/2 md:-translate-x-1/2"
+          className="absolute left-[19px] top-2 bottom-2 w-px bg-[var(--rule)] md:left-1/2 md:-translate-x-1/2"
         />
 
         <ol className="space-y-8">
@@ -38,42 +38,40 @@ export function Experience() {
                   {/* Node */}
                   <span
                     aria-hidden="true"
-                    className="absolute left-2.5 top-7 grid h-6 w-6 place-items-center rounded-full border border-blue-400/50 bg-[#0b0f1e] md:left-1/2 md:-translate-x-1/2"
+                    className="absolute left-1.5 top-6 grid h-8 w-8 place-items-center rounded-full border border-[var(--ink)] bg-[var(--paper-card)] md:left-1/2 md:-translate-x-1/2"
                   >
-                    <span className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_10px_2px_rgba(34,211,238,0.8)]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--lilac-deep)]" />
                   </span>
 
-                  <motion.div
-                    whileHover={{ y: -4 }}
+                  <motion.article
+                    whileHover={{ y: -4, rotate: i % 2 === 0 ? -0.5 : 0.5 }}
                     transition={{ type: "spring", stiffness: 240, damping: 20 }}
-                    className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(160deg,rgba(255,255,255,0.075),rgba(255,255,255,0.02))] p-6 backdrop-blur-xl transition-colors hover:border-cyan-300/35"
+                    className="paper-frame relative overflow-hidden p-6 transition-shadow hover:shadow-[var(--shadow-card-lift)]"
                   >
-                    <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent)]" />
-
                     <div className="mb-1 flex flex-wrap items-center gap-3">
-                      <h3 className="text-lg font-semibold text-white">
+                      <h3 className="font-display text-[17px] font-bold text-[var(--ink)]">
                         {exp.role}
                       </h3>
-                      <span className="rounded-full border border-blue-400/25 bg-blue-400/10 px-2.5 py-0.5 text-[11px] font-semibold text-blue-300">
+                      <span className="rounded-full bg-[var(--lilac)] px-3 py-1 text-[11px] font-semibold text-[#141414]">
                         {exp.company}
                       </span>
                     </div>
 
-                    <div className="mb-3.5 flex flex-wrap items-center gap-4 text-[12.5px] text-muted">
+                    <div className="mb-3.5 flex flex-wrap items-center gap-4 text-[12.5px] text-[var(--ink-muted)]">
                       <span className="inline-flex items-center gap-1.5">
-                        <Briefcase size={13} className="text-cyan-400" />
+                        <Briefcase size={13} className="text-[var(--forest-soft)]" />
                         {/* Editable: add dates in src/lib/site-data.ts */}
                         {exp.period || (
-                          <span className="italic opacity-80">Add dates in site-data.ts</span>
+                          <span className="italic">Add dates in site-data.ts</span>
                         )}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <MapPin size={13} className="text-purple-400" />
+                        <MapPin size={13} className="text-[var(--forest-soft)]" />
                         {exp.location}
                       </span>
                     </div>
 
-                    <p className="mb-4 text-[14px] leading-relaxed text-slate-300">
+                    <p className="mb-4 text-[14px] leading-relaxed text-[var(--ink-dim)]">
                       {exp.summary}
                     </p>
 
@@ -81,9 +79,9 @@ export function Experience() {
                       {exp.highlights.map((h) => (
                         <li
                           key={h}
-                          className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-muted"
+                          className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-[var(--ink-muted)]"
                         >
-                          <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-br from-blue-400 to-cyan-300" />
+                          <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--lime)] ring-1 ring-[var(--lime-ink)]" />
                           {h}
                         </li>
                       ))}
@@ -93,13 +91,13 @@ export function Experience() {
                       {exp.stack.map((s) => (
                         <span
                           key={s}
-                          className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-slate-300"
+                          className="rounded-lg border border-[var(--rule-soft)] bg-[var(--paper-tint)] px-2.5 py-1 font-mono text-[11px] text-[var(--ink-dim)]"
                         >
                           {s}
                         </span>
                       ))}
                     </div>
-                  </motion.div>
+                  </motion.article>
                 </div>
               </Reveal>
             </li>

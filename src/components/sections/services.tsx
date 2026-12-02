@@ -33,7 +33,7 @@ const iconMap: Record<string, LucideIcon> = {
 
 export function Services() {
   return (
-    <Section id="services">
+    <Section id="services" className="bg-[var(--paper-card)]">
       <SectionHeading
         eyebrow="Services"
         title="How I Can Help"
@@ -46,36 +46,33 @@ export function Services() {
           return (
             <Reveal key={service.id} delay={(i % 5) * 0.06}>
               <motion.article
-                whileHover={{ y: -8 }}
+                whileHover={{ y: -6, rotate: (i % 2 === 0 ? -1 : 1) * 0.6 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(160deg,rgba(255,255,255,0.07),rgba(255,255,255,0.02))] p-5 backdrop-blur-xl transition-colors duration-300 hover:border-white/20"
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--rule-soft)] bg-[var(--paper)] p-5 transition-colors duration-300 hover:border-[var(--ink)] hover:bg-[var(--paper-card)] hover:shadow-[var(--shadow-card)]"
               >
-                <div
+                <span
                   aria-hidden="true"
-                  className="absolute -right-10 -top-10 h-24 w-24 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-60"
+                  className="absolute -right-8 -top-8 h-20 w-20 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-40"
                   style={{ background: service.accent }}
                 />
 
                 <span
-                  className="relative mb-4 grid h-11 w-11 place-items-center rounded-xl border border-white/10 transition-transform duration-500 group-hover:scale-110"
-                  style={{
-                    background: `linear-gradient(140deg, ${service.accent}33, transparent)`,
-                    color: service.accent,
-                  }}
+                  className="relative mb-4 grid h-11 w-11 place-items-center rounded-xl border border-[var(--rule-soft)] bg-[var(--paper-card)] transition-transform duration-500 group-hover:scale-110"
+                  style={{ color: service.accent }}
                 >
                   <Icon size={20} strokeWidth={1.8} />
                 </span>
 
-                <h3 className="relative mb-2 text-[15px] font-semibold leading-snug text-white">
+                <h3 className="relative mb-2 font-display text-[14.5px] font-bold leading-snug text-[var(--ink)]">
                   {service.title}
                 </h3>
-                <p className="relative flex-1 text-[13px] leading-relaxed text-muted">
+                <p className="relative flex-1 text-[13px] leading-relaxed text-[var(--ink-muted)]">
                   {service.description}
                 </p>
 
                 <span
                   aria-hidden="true"
-                  className="relative mt-4 h-px w-full bg-[linear-gradient(90deg,transparent,var(--accent-blue),transparent)] opacity-0 transition-opacity duration-500 group-hover:opacity-70"
+                  className="relative mt-4 h-1 w-8 rounded-full bg-[var(--lilac)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                 />
               </motion.article>
             </Reveal>

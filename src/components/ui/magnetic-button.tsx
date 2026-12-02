@@ -7,7 +7,7 @@ type MagneticButtonProps = {
   children: ReactNode;
   href?: string;
   onClick?: () => void;
-  variant?: "primary" | "ghost" | "outline";
+  variant?: "primary" | "ghost" | "outline" | "lilac";
   className?: string;
   icon?: ReactNode;
   target?: string;
@@ -38,11 +38,12 @@ export function MagneticButton({
   function handleMove(e: React.MouseEvent) {
     const el = ref.current;
     if (!el) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
     const rect = el.getBoundingClientRect();
     const relX = e.clientX - (rect.left + rect.width / 2);
     const relY = e.clientY - (rect.top + rect.height / 2);
-    x.set(relX * 0.22);
-    y.set(relY * 0.22);
+    x.set(relX * 0.2);
+    y.set(relY * 0.2);
   }
 
   function handleLeave() {
@@ -55,22 +56,19 @@ export function MagneticButton({
 
   const variants: Record<string, string> = {
     primary:
-      "text-white shadow-[0_10px_40px_-12px_rgba(59,130,246,0.9)] bg-[linear-gradient(110deg,#2563eb,#7c3aed_45%,#06b6d4)] bg-[length:200%_100%] hover:bg-[position:100%_0] hover:shadow-[0_16px_50px_-12px_rgba(124,58,237,0.85)]",
+      "bg-[var(--forest)] text-[var(--paper)] shadow-[var(--shadow-pop)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-badge)]",
+    lilac:
+      "bg-[var(--lilac)] text-[#141414] shadow-[var(--shadow-pop)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-badge)]",
     outline:
-      "border border-white/15 bg-white/5 text-slate-100 backdrop-blur-md hover:border-cyan-300/50 hover:bg-white/10",
-    ghost: "text-slate-300 hover:text-white",
+      "border border-[var(--rule)] bg-[var(--paper-card)] text-[var(--ink)] hover:-translate-y-0.5 hover:border-[var(--ink)]",
+    ghost: "text-[var(--ink-dim)] hover:text-[var(--ink)]",
   };
 
   const inner = (
-    <>
-      {variant === "primary" ? (
-        <span className="pointer-events-none absolute inset-0 -translate-x-full bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent)] transition-transform duration-700 group-hover:translate-x-full" />
-      ) : null}
-      <span className="relative z-10 flex items-center gap-2.5">
-        {icon}
-        {children}
-      </span>
-    </>
+    <span className="relative z-10 flex items-center gap-2.5">
+      {icon}
+      {children}
+    </span>
   );
 
   const cls = `${base} ${variants[variant]} ${className}`;

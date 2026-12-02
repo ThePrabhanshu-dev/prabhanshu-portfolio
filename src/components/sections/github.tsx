@@ -96,7 +96,7 @@ export function GitHubSection() {
   }, []);
 
   return (
-    <Section id="github">
+    <Section id="github" className="bg-[var(--paper-card)]">
       <SectionHeading
         eyebrow="Open Source & GitHub"
         title="Developer Activity"
@@ -109,11 +109,11 @@ export function GitHubSection() {
             {[0, 1, 2].map((i) => (
               <div
                 key={i}
-                className="h-28 animate-pulse rounded-2xl border border-white/8 bg-white/[0.04]"
+                className="h-28 animate-pulse rounded-2xl border border-[var(--rule-soft)] bg-[var(--paper)]"
               />
             ))}
           </div>
-          <p className="mt-6 flex items-center justify-center gap-2 text-sm text-muted">
+          <p className="mt-6 flex items-center justify-center gap-2 text-sm text-[var(--ink-muted)]">
             <RefreshCw size={14} className="animate-spin" />
             Fetching GitHub profile…
           </p>
@@ -121,12 +121,12 @@ export function GitHubSection() {
       ) : null}
 
       {status === "error" ? (
-        <div className="mx-auto max-w-2xl rounded-2xl border border-amber-400/25 bg-amber-400/[0.07] p-8 text-center backdrop-blur-xl">
-          <GithubIcon size={28} className="mx-auto mb-3 text-amber-300" />
-          <h3 className="mb-2 text-lg font-semibold text-white">
+        <div className="mx-auto max-w-2xl rounded-2xl border border-amber-500/35 bg-amber-100/60 p-8 text-center">
+          <GithubIcon size={28} className="mx-auto mb-3 text-amber-700" />
+          <h3 className="mb-2 font-display text-lg font-bold text-[#3b2f12]">
             GitHub data is unavailable right now
           </h3>
-          <p className="mb-5 text-sm text-muted">
+          <p className="mb-5 text-sm text-[#5b4a20]">
             The public GitHub API could not be reached (rate limit or network
             issue). The profile still links straight to GitHub.
           </p>
@@ -134,7 +134,7 @@ export function GitHubSection() {
             href={siteConfig.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(110deg,#2563eb,#7c3aed,#06b6d4)] px-5 py-2.5 text-sm font-semibold text-white"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--forest)] px-5 py-2.5 text-sm font-semibold text-[var(--paper)]"
           >
             Open GitHub Profile <ExternalLink size={15} />
           </a>
@@ -145,10 +145,13 @@ export function GitHubSection() {
         <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
           {/* Profile card */}
           <Reveal>
-            <div className="relative h-full overflow-hidden rounded-3xl border border-white/10 bg-[linear-gradient(160deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))] p-7 backdrop-blur-xl">
-              <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent)]" />
+            <div className="paper-frame relative h-full overflow-hidden p-7">
+              <span
+                aria-hidden="true"
+                className="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[var(--lilac)] opacity-45 blur-3xl"
+              />
 
-              <div className="flex items-center gap-4">
+              <div className="relative flex items-center gap-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={profile.avatar_url}
@@ -156,52 +159,55 @@ export function GitHubSection() {
                   width={72}
                   height={72}
                   loading="lazy"
-                  className="h-[72px] w-[72px] rounded-2xl border border-white/15 object-cover"
+                  className="h-[72px] w-[72px] rounded-2xl border border-[var(--rule)] object-cover"
                 />
                 <div className="min-w-0">
-                  <h3 className="truncate text-lg font-semibold text-white">
+                  <h3 className="truncate font-display text-lg font-bold text-[var(--ink)]">
                     {profile.name ?? profile.login}
                   </h3>
-                  <p className="truncate text-[13px] text-cyan-300">@{profile.login}</p>
+                  <p className="truncate text-[13px] text-[var(--lilac-deep)]">
+                    @{profile.login}
+                  </p>
                 </div>
               </div>
 
               {profile.bio ? (
-                <p className="mt-5 text-[13.5px] leading-relaxed text-slate-300">
+                <p className="relative mt-5 text-[13.5px] leading-relaxed text-[var(--ink-dim)]">
                   {profile.bio}
                 </p>
               ) : null}
 
-              <div className="mt-6 grid grid-cols-3 gap-3 text-center">
-                <div className="rounded-xl border border-white/8 bg-white/[0.04] py-3">
-                  <p className="text-lg font-bold text-white">
+              <div className="relative mt-6 grid grid-cols-3 gap-3 text-center">
+                <div className="rounded-xl border border-[var(--rule-soft)] bg-[var(--paper-tint)] py-3">
+                  <p className="font-display text-lg font-bold text-[var(--ink)]">
                     {profile.public_repos}
                   </p>
-                  <p className="text-[10.5px] uppercase tracking-[0.14em] text-muted">
+                  <p className="text-[10.5px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
                     Repos
                   </p>
                 </div>
-                <div className="rounded-xl border border-white/8 bg-white/[0.04] py-3">
-                  <p className="text-lg font-bold text-white">
+                <div className="rounded-xl border border-[var(--rule-soft)] bg-[var(--paper-tint)] py-3">
+                  <p className="font-display text-lg font-bold text-[var(--ink)]">
                     {profile.followers}
                   </p>
-                  <p className="text-[10.5px] uppercase tracking-[0.14em] text-muted">
+                  <p className="text-[10.5px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
                     Followers
                   </p>
                 </div>
-                <div className="rounded-xl border border-white/8 bg-white/[0.04] py-3">
-                  <p className="text-lg font-bold text-white">
+                <div className="rounded-xl border border-[var(--rule-soft)] bg-[var(--paper-tint)] py-3">
+                  <p className="font-display text-lg font-bold text-[var(--ink)]">
                     {profile.following}
                   </p>
-                  <p className="text-[10.5px] uppercase tracking-[0.14em] text-muted">
+                  <p className="text-[10.5px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
                     Following
                   </p>
                 </div>
               </div>
 
               {profile.location ? (
-                <p className="mt-5 text-[13px] text-muted">
-                  Location: <span className="text-slate-300">{profile.location}</span>
+                <p className="relative mt-5 text-[13px] text-[var(--ink-muted)]">
+                  Location:{" "}
+                  <span className="text-[var(--ink-dim)]">{profile.location}</span>
                 </p>
               ) : null}
 
@@ -209,7 +215,7 @@ export function GitHubSection() {
                 href={profile.html_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(110deg,#2563eb,#7c3aed,#06b6d4)] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+                className="relative mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--forest)] px-5 py-2.5 text-sm font-semibold text-[var(--paper)] transition hover:opacity-90"
               >
                 <GithubIcon size={16} />
                 View GitHub Profile
@@ -220,7 +226,7 @@ export function GitHubSection() {
           {/* Repositories */}
           <div className="grid gap-4 sm:grid-cols-2">
             {repos.length === 0 ? (
-              <div className="sm:col-span-2 rounded-2xl border border-dashed border-white/12 p-8 text-center text-sm text-muted">
+              <div className="sm:col-span-2 rounded-2xl border border-dashed border-[var(--rule)] p-8 text-center text-sm text-[var(--ink-muted)]">
                 No public repositories yet — check back soon.
               </div>
             ) : (
@@ -230,25 +236,25 @@ export function GitHubSection() {
                     href={repo.html_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ y: -5 }}
+                    whileHover={{ y: -5, rotate: i % 2 === 0 ? -0.6 : 0.6 }}
                     transition={{ type: "spring", stiffness: 250, damping: 20 }}
-                    className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(160deg,rgba(255,255,255,0.07),rgba(255,255,255,0.02))] p-5 backdrop-blur-xl transition-colors hover:border-cyan-300/35"
+                    className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--rule-soft)] bg-[var(--paper)] p-5 transition-colors hover:border-[var(--ink)] hover:bg-[var(--paper-card)] hover:shadow-[var(--shadow-card)]"
                   >
                     <div className="mb-2.5 flex items-start justify-between gap-3">
-                      <h4 className="truncate text-[15px] font-semibold text-white">
+                      <h4 className="truncate font-display text-[15px] font-bold text-[var(--ink)]">
                         {repo.name}
                       </h4>
                       <ExternalLink
                         size={14}
-                        className="shrink-0 text-slate-500 transition group-hover:text-cyan-300"
+                        className="shrink-0 text-[var(--ink-muted)] transition group-hover:text-[var(--ink)]"
                       />
                     </div>
 
-                    <p className="flex-1 text-[13px] leading-relaxed text-muted">
+                    <p className="flex-1 text-[13px] leading-relaxed text-[var(--ink-muted)]">
                       {repo.description ?? "No description provided."}
                     </p>
 
-                    <div className="mt-4 flex items-center gap-4 text-[12px] text-muted">
+                    <div className="mt-4 flex items-center gap-4 text-[12px] text-[var(--ink-muted)]">
                       {repo.language ? (
                         <span className="inline-flex items-center gap-1.5">
                           <span
@@ -273,8 +279,8 @@ export function GitHubSection() {
               ))
             )}
 
-            <div className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/12 p-5 text-[13px] text-muted sm:col-span-2">
-              <Users size={15} className="text-cyan-300" />
+            <div className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-[var(--rule)] p-5 text-[13px] text-[var(--ink-muted)] sm:col-span-2">
+              <Users size={15} className="text-[var(--forest-soft)]" />
               Contribution graphs are not exposed by the public REST API — visit
               the profile for the full activity view.
             </div>

@@ -1,8 +1,27 @@
 # Prabhanshu Shukla — Portfolio
 
-Premium 3D / glassmorphism developer portfolio for **Prabhanshu Shukla (Prabhu)**, a Full-Stack .NET Developer based in India.
+Editorial / paper-scrapbook developer portfolio for **Prabhanshu Shukla (Prabhu)**, a Full-Stack .NET Developer based in India.
 
 Built with Next.js (App Router, static export), TypeScript, Tailwind CSS v4, Framer Motion, Lucide and Simple Icons. The site is fully static, deploys free to GitHub Pages, and has no runtime secrets or backend dependencies.
+
+### Design language
+
+The visual system is an **editorial paper collage** — warm off-white stock, hard-edged cards, corner brackets, handwritten script accents over giant display headings and a floating pill navigation, rather than the neon glassmorphism of a typical dev portfolio.
+
+| Token | Value | Role |
+|---|---|---|
+| `--paper` | `#f7f5f0` | Page background (warm off-white stock) |
+| `--paper-card` | `#ffffff` | Card / panel surfaces |
+| `--ink` | `#141414` | Primary text |
+| `--ink-dim` / `--ink-muted` | `#55534c` / `#7a776e` | Secondary and tertiary text |
+| `--lilac` / `--lilac-deep` | `#e0b9e2` / `#b487b8` | Primary accent (nav pill, CTAs, selection) |
+| `--lime` / `--lime-ink` | `#e6f29a` / `#4b5110` | Secondary accent (highlight chips) |
+| `--forest` / `--forest-soft` | `#0d1f0d` / `#2e5c3a` | Footer and wordmark |
+| `--rule` / `--rule-soft` | hairline borders | Card and grid rules |
+
+Typography: **Archivo** (display, 400–800), **DM Sans** (body), **Homemade Apple** (script accents), **JetBrains Mono** (code / labels).
+
+A **dark editorial variant** is included and reachable through the theme toggle in the navbar; the paper theme is the default.
 
 ---
 
@@ -21,11 +40,11 @@ Built with Next.js (App Router, static export), TypeScript, Tailwind CSS v4, Fra
 
 | # | Section | Notes |
 |---|---------|-------|
-| 1 | Hero | Typing rotator, availability indicator, 3D profile card, resume / work / GitHub / LinkedIn CTAs |
-| 2 | About | Split-screen intro with animated stat cards |
-| 3 | Skills | Six glassmorphism categories with real brand icons and 3D tilt |
+| 1 | Hero | Giant display headline with script accent, typing rotator, availability indicator, tilted photo-frame collage, resume / work / GitHub / LinkedIn CTAs |
+| 2 | About | Giant "A little *about me*" heading, corner-bracket illustration panel, pillar cards, animated stat counters |
+| 3 | Skills | Six skill groups with real brand icons on paper cards |
 | 4 | Experience | Animated career timeline (VVDN Technologies, Techpile Technology, Aviner Innovative Solution) |
-| 5 | Projects | Five featured project cards with 3D tilt, stack chips and links |
+| 5 | Projects | Browser-window mockup carousel with traffic lights, URL bar, preview/details tabs and a five-tile dock |
 | 6 | Services | Ten service cards |
 | 7 | Education | B.Tech / B.E. Computer Science — LDC Group of Institute |
 | 8 | GitHub | Live data from the public GitHub REST API (profile, repos, stats) with an honest fallback state |
@@ -40,7 +59,7 @@ Built with Next.js (App Router, static export), TypeScript, Tailwind CSS v4, Fra
 |---|---|
 | Framework | Next.js 16.4.6 (App Router, `output: "export"`) |
 | Language | TypeScript (strict) |
-| Styling | Tailwind CSS v4 (via `@tailwindcss/turbopack`) + custom design system in `src/app/globals.css` |
+| Styling | Tailwind CSS v4 (via `@tailwindcss/turbopack`) + custom paper/editorial design system in `src/app/globals.css` |
 | Animation | Framer Motion 14 |
 | Icons | Lucide React (UI) + Simple Icons (brand/tech) |
 | Linting | ESLint 9 + `eslint-config-next` |
@@ -96,7 +115,7 @@ prabhanshu-portfolio/
 │  ├─ app/
 │  │  ├─ layout.tsx        # metadata, fonts, JSON-LD, theme init
 │  │  ├─ page.tsx          # section composition
-│  │  ├─ globals.css       # design system (glass, gloss, glow, gradients)
+│  │  ├─ globals.css       # paper/editorial design system (paper, ink, lilac, lime, display + script type)
 │  │  ├─ robots.ts
 │  │  └─ sitemap.ts
 │  ├─ components/
@@ -157,7 +176,23 @@ npm run build
 - JSON-LD `Person` schema describing the professional profile.
 - Semantic landmarks, skip-to-content link, visible focus rings, ARIA labels, `prefers-reduced-motion` support.
 - Static export — no server runtime, no hydration cost beyond one pass, images unoptimized-but-CDN-free.
-- Zero console errors or warnings; verified at 390 / 768 / 1024 / 1440 px.
+- Zero console errors or warnings; verified at 390 / 768 / 1024 / 1280 / 1440 px with no horizontal overflow.
+
+---
+
+## Responsiveness notes
+
+- The full floating pill navigation (nine links plus social/CTA actions) appears at **1280 px and above**. Below that the navbar collapses into a hamburger drawer so the pill never overflows.
+- Hero collage stacks into a single tilted frame on phones and tablets.
+- The GitHub section degrades gracefully when the public API is rate-limited or unreachable.
+
+---
+
+## Placeholders awaiting real content
+
+- The hero collage uses a generated **monogram "PS" frame** — drop in a real portrait by replacing the frame in `src/components/sections/hero.tsx`.
+- Timeline `period` values are empty on purpose: add the real dates in `src/lib/site-data.ts`.
+- `siteConfig.linkedin` / `siteConfig.whatsapp` are placeholders until the real profile links are supplied.
 
 ---
 

@@ -72,7 +72,7 @@ export function TypingText({
     <span className={className}>
       {text}
       <span
-        className="ml-0.5 inline-block w-[2px] translate-y-[2px] animate-blink bg-cyan-400 align-middle"
+        className="ml-0.5 inline-block w-[2px] translate-y-[2px] animate-blink bg-[var(--ink)] align-middle"
         aria-hidden="true"
       />
     </span>

@@ -79,7 +79,10 @@ export function Contact() {
   }
 
   const inputBase =
-    "w-full rounded-xl border bg-white/[0.04] px-4 py-3 text-[14px] text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-300/60 focus:bg-white/[0.07] focus:ring-2 focus:ring-cyan-400/20";
+    "w-full rounded-xl border bg-[var(--paper-card)] px-4 py-3 text-[14px] text-[var(--ink)] outline-none transition placeholder:text-[var(--ink-muted)] focus:border-[var(--ink)] focus:ring-2 focus:ring-[var(--lilac)]/50";
+
+  const labelBase =
+    "mb-2 block text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ink-muted)]";
 
   return (
     <Section id="contact">
@@ -95,16 +98,11 @@ export function Contact() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="relative overflow-hidden rounded-3xl border border-white/10 bg-[linear-gradient(160deg,rgba(255,255,255,0.075),rgba(255,255,255,0.02))] p-6 backdrop-blur-xl sm:p-8"
+            className="paper-frame relative overflow-hidden p-6 sm:p-8"
           >
-            <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent)]" />
-
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label
-                  htmlFor="name"
-                  className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.14em] text-slate-400"
-                >
+                <label htmlFor="name" className={labelBase}>
                   Your Name
                 </label>
                 <input
@@ -118,21 +116,18 @@ export function Contact() {
                   aria-describedby={errors.name ? "name-error" : undefined}
                   placeholder="Jane Doe"
                   className={`${inputBase} ${
-                    errors.name ? "border-rose-400/60" : "border-white/10"
+                    errors.name ? "border-rose-500" : "border-[var(--rule)]"
                   }`}
                 />
                 {errors.name ? (
-                  <p id="name-error" className="mt-1.5 text-[12px] text-rose-300">
+                  <p id="name-error" className="mt-1.5 text-[12px] text-rose-600">
                     {errors.name}
                   </p>
                 ) : null}
               </div>
 
               <div>
-                <label
-                  htmlFor="email"
-                  className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.14em] text-slate-400"
-                >
+                <label htmlFor="email" className={labelBase}>
                   Email Address
                 </label>
                 <input
@@ -146,11 +141,11 @@ export function Contact() {
                   aria-describedby={errors.email ? "email-error" : undefined}
                   placeholder="you@company.com"
                   className={`${inputBase} ${
-                    errors.email ? "border-rose-400/60" : "border-white/10"
+                    errors.email ? "border-rose-500" : "border-[var(--rule)]"
                   }`}
                 />
                 {errors.email ? (
-                  <p id="email-error" className="mt-1.5 text-[12px] text-rose-300">
+                  <p id="email-error" className="mt-1.5 text-[12px] text-rose-600">
                     {errors.email}
                   </p>
                 ) : null}
@@ -158,10 +153,7 @@ export function Contact() {
             </div>
 
             <div className="mt-5">
-              <label
-                htmlFor="subject"
-                className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.14em] text-slate-400"
-              >
+              <label htmlFor="subject" className={labelBase}>
                 Subject
               </label>
               <input
@@ -174,21 +166,18 @@ export function Contact() {
                 aria-describedby={errors.subject ? "subject-error" : undefined}
                 placeholder="Project enquiry — ASP.NET Core API"
                 className={`${inputBase} ${
-                  errors.subject ? "border-rose-400/60" : "border-white/10"
+                  errors.subject ? "border-rose-500" : "border-[var(--rule)]"
                 }`}
               />
               {errors.subject ? (
-                <p id="subject-error" className="mt-1.5 text-[12px] text-rose-300">
+                <p id="subject-error" className="mt-1.5 text-[12px] text-rose-600">
                   {errors.subject}
                 </p>
               ) : null}
             </div>
 
             <div className="mt-5">
-              <label
-                htmlFor="message"
-                className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.14em] text-slate-400"
-              >
+              <label htmlFor="message" className={labelBase}>
                 Message
               </label>
               <textarea
@@ -201,11 +190,11 @@ export function Contact() {
                 aria-describedby={errors.message ? "message-error" : undefined}
                 placeholder="Tell me about your project, timeline and team."
                 className={`${inputBase} resize-y ${
-                  errors.message ? "border-rose-400/60" : "border-white/10"
+                  errors.message ? "border-rose-500" : "border-[var(--rule)]"
                 }`}
               />
               {errors.message ? (
-                <p id="message-error" className="mt-1.5 text-[12px] text-rose-300">
+                <p id="message-error" className="mt-1.5 text-[12px] text-rose-600">
                   {errors.message}
                 </p>
               ) : null}
@@ -214,14 +203,13 @@ export function Contact() {
             <motion.button
               type="submit"
               whileTap={{ scale: 0.97 }}
-              className="group relative mt-6 inline-flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-full bg-[linear-gradient(110deg,#2563eb,#7c3aed,#06b6d4)] bg-[length:200%_100%] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_40px_-14px_rgba(59,130,246,0.9)] transition hover:bg-[position:100%_0] sm:w-auto"
+              className="group relative mt-6 inline-flex items-center justify-center gap-2.5 rounded-full bg-[var(--forest)] px-6 py-3.5 text-sm font-semibold text-[var(--paper)] transition hover:opacity-90"
             >
-              <span className="pointer-events-none absolute inset-0 -translate-x-full bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent)] transition-transform duration-700 group-hover:translate-x-full" />
-              <Send size={16} className="relative z-10" />
-              <span className="relative z-10">Send Message</span>
+              <Send size={16} />
+              <span>Send Message</span>
             </motion.button>
 
-            <p className="mt-3.5 text-[12px] leading-relaxed text-muted">
+            <p className="mt-3.5 text-[12px] leading-relaxed text-[var(--ink-muted)]">
               No message is stored on this site. Submitting opens your own email
               client with the message ready to send.
             </p>
@@ -232,14 +220,14 @@ export function Contact() {
                 <div
                   className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-[13px] ${
                     status === "sent"
-                      ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200"
-                      : "border-rose-400/30 bg-rose-400/10 text-rose-200"
+                      ? "border-emerald-500/40 bg-emerald-100/60 text-emerald-900"
+                      : "border-rose-500/40 bg-rose-100/60 text-rose-800"
                   }`}
                 >
                   {status === "sent" ? (
                     <CheckCircle2 size={16} className="mt-0.5 shrink-0" />
                   ) : (
-                    <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-rose-400" />
+                    <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-rose-500" />
                   )}
                   <span>{message}</span>
                 </div>
@@ -253,17 +241,21 @@ export function Contact() {
           <div className="flex h-full flex-col gap-4">
             <a
               href={`mailto:${siteConfig.email}`}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(140deg,rgba(59,130,246,0.18),rgba(139,92,246,0.12))] p-6 backdrop-blur-xl transition hover:border-cyan-300/40"
+              className="group relative overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--paper-card)] p-6 transition hover:-translate-y-0.5 hover:border-[var(--ink)] hover:shadow-[var(--shadow-card)]"
             >
-              <div className="flex items-center gap-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[linear-gradient(140deg,#2563eb,#7c3aed)] text-white shadow-[0_12px_30px_-12px_rgba(59,130,246,0.9)]">
+              <span
+                aria-hidden="true"
+                className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[var(--lilac)] opacity-50 blur-2xl"
+              />
+              <div className="relative flex items-center gap-4">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[var(--forest)] text-[var(--lime)]">
                   <Mail size={20} />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-cyan-300">
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
                     Email
                   </p>
-                  <p className="truncate text-[15px] font-semibold text-white">
+                  <p className="truncate font-display text-[15px] font-bold text-[var(--ink)]">
                     {siteConfig.email}
                   </p>
                 </div>
@@ -293,16 +285,16 @@ export function Contact() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-cyan-300/40 hover:bg-white/[0.07]"
+                  className="group flex items-center gap-4 rounded-2xl border border-[var(--rule-soft)] bg-[var(--paper)] p-5 transition hover:-translate-y-0.5 hover:border-[var(--ink)] hover:bg-[var(--paper-card)]"
                 >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5 text-cyan-300 transition group-hover:scale-110">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[var(--rule-soft)] bg-[var(--paper-card)] text-[var(--forest-soft)] transition group-hover:scale-110">
                     {item.icon}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-slate-500">
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
                       {item.label}
                     </p>
-                    <p className="truncate text-[14px] font-medium text-white">
+                    <p className="truncate text-[14px] font-medium text-[var(--ink)]">
                       Connect with me
                     </p>
                   </div>
@@ -310,17 +302,17 @@ export function Contact() {
               ))}
             </div>
 
-            <div className="mt-auto rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.07] p-5 backdrop-blur-xl">
+            <div className="mt-auto rounded-2xl border border-[var(--rule-soft)] bg-[var(--lime)] p-5">
               <div className="flex items-center gap-2.5">
                 <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2e9e5b] opacity-70" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#2e9e5b]" />
                 </span>
-                <p className="text-[13.5px] font-semibold text-emerald-200">
+                <p className="text-[13.5px] font-semibold text-[var(--lime-ink)]">
                   {siteConfig.availability.status}
                 </p>
               </div>
-              <p className="mt-1.5 text-[13px] text-slate-300">
+              <p className="mt-1.5 text-[13px] text-[var(--lime-ink)]/80">
                 {siteConfig.availability.detail}. Typical reply within one
                 business day.
               </p>

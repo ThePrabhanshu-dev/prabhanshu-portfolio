@@ -18,15 +18,17 @@ export function BackToTop() {
     <AnimatePresence>
       {show ? (
         <motion.button
-          type="button"
           key="back-to-top"
-          initial={{ opacity: 0, scale: 0.7, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.7, y: 20 }}
-          transition={{ duration: 0.25 }}
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          type="button"
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-[90] grid h-12 w-12 place-items-center rounded-full border border-white/12 bg-[#0b0f1e]/80 text-white shadow-[0_12px_40px_-12px_rgba(59,130,246,0.8)] backdrop-blur-xl transition hover:border-cyan-300/60"
+          onClick={() =>
+            window.scrollTo({ top: 0, behavior: "smooth" })
+          }
+          initial={{ opacity: 0, y: 16, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 16, scale: 0.9 }}
+          transition={{ duration: 0.28, ease: [0.34, 1.56, 0.64, 1] }}
+          className="fixed bottom-6 right-6 z-[90] grid h-12 w-12 place-items-center rounded-full bg-[var(--forest)] text-[var(--paper)] shadow-[var(--shadow-pill)] transition hover:-translate-y-0.5"
         >
           <ArrowUp size={18} />
         </motion.button>

@@ -19,26 +19,26 @@ export function Skills() {
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {skillGroups.map((group, gi) => (
           <Reveal key={group.id} delay={gi * 0.06}>
-            <motion.div
-              whileHover={{ y: -6 }}
+            <motion.article
+              whileHover={{ y: -6, rotate: -0.4 }}
               transition={{ type: "spring", stiffness: 240, damping: 20 }}
-              className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-[linear-gradient(160deg,rgba(255,255,255,0.07),rgba(255,255,255,0.02))] p-6 backdrop-blur-xl transition-colors hover:border-white/20"
+              className="group relative h-full overflow-hidden rounded-3xl border border-[var(--rule-soft)] bg-[var(--paper-card)] p-6 transition-colors hover:border-[var(--ink)] hover:shadow-[var(--shadow-card-lift)]"
             >
-              {/* Accent glow */}
-              <div
+              <span
                 aria-hidden="true"
-                className="absolute -right-16 -top-16 h-40 w-40 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-70"
+                className="absolute -right-8 -top-8 h-28 w-28 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-50"
                 style={{ background: group.accent }}
               />
-              <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent)]" />
 
               <div className="relative mb-5 flex items-center gap-3">
                 <span
-                  className="h-8 w-1 rounded-full"
+                  className="h-7 w-1.5 rounded-full"
                   style={{ background: group.accent }}
                 />
-                <h3 className="text-lg font-semibold text-white">{group.title}</h3>
-                <span className="ml-auto rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] font-semibold text-muted">
+                <h3 className="font-display text-[16px] font-bold text-[var(--ink)]">
+                  {group.title}
+                </h3>
+                <span className="ml-auto rounded-full bg-[var(--paper-tint)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--ink-muted)]">
                   {group.skills.length}
                 </span>
               </div>
@@ -51,20 +51,20 @@ export function Skills() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.4 }}
                     transition={{ delay: 0.05 * si, duration: 0.45 }}
-                    className="flex items-center gap-2.5 rounded-xl border border-white/8 bg-white/[0.045] px-3 py-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.09]"
+                    className="flex items-center gap-2.5 rounded-xl border border-[var(--rule-soft)] bg-[var(--paper)] px-3 py-2.5 transition hover:-translate-y-0.5 hover:border-[var(--ink)] hover:bg-[var(--paper-card)]"
                   >
                     <TechIcon
                       name={skill.icon}
                       color={skill.color}
                       className="h-[18px] w-[18px] shrink-0"
                     />
-                    <span className="text-[12.5px] font-medium leading-tight text-slate-200">
+                    <span className="text-[12.5px] font-medium leading-tight text-[var(--ink-dim)]">
                       {skill.name}
                     </span>
                   </motion.li>
                 ))}
               </ul>
-            </motion.div>
+            </motion.article>
           </Reveal>
         ))}
       </div>

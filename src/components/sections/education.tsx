@@ -9,7 +9,7 @@ import { education } from "@/lib/site-data";
 
 export function Education() {
   return (
-    <Section id="education">
+    <Section id="education" className="bg-[var(--paper-card)]">
       <SectionHeading
         eyebrow="Education"
         title="Academic Foundation"
@@ -19,39 +19,38 @@ export function Education() {
       <div className="mx-auto max-w-3xl">
         <Reveal>
           <motion.article
-            whileHover={{ y: -6 }}
+            whileHover={{ y: -6, rotate: -0.5 }}
             transition={{ type: "spring", stiffness: 240, damping: 20 }}
-            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[linear-gradient(160deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))] p-8 backdrop-blur-xl transition-colors hover:border-cyan-300/35 sm:p-10"
+            className="paper-frame relative overflow-hidden p-8 transition-shadow hover:shadow-[var(--shadow-card-lift)] sm:p-10"
           >
-            <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent)]" />
-            <div
+            <span
               aria-hidden="true"
-              className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-blue-500/20 blur-3xl"
+              className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[var(--lilac)] opacity-45 blur-3xl"
             />
 
             <div className="relative flex flex-col gap-6 sm:flex-row sm:items-start">
-              <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(140deg,#2563eb,#7c3aed_50%,#06b6d4)] shadow-[0_18px_50px_-18px_rgba(59,130,246,0.9)]">
-                <GraduationCap size={28} className="text-white" strokeWidth={1.8} />
+              <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-[var(--forest)] text-[var(--lime)] shadow-[var(--shadow-frame)]">
+                <GraduationCap size={28} strokeWidth={1.7} />
               </span>
 
               <div className="min-w-0">
-                <h3 className="text-xl font-semibold text-white sm:text-2xl">
+                <h3 className="font-display text-xl font-extrabold leading-tight text-[var(--ink)] sm:text-2xl">
                   {education.degree}
                 </h3>
-                <p className="mt-1 text-[15px] font-medium text-cyan-300">
+                <p className="mt-1 text-[15px] font-semibold text-[var(--lilac-deep)]">
                   {education.field}
                 </p>
 
-                <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] text-muted">
+                <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] text-[var(--ink-muted)]">
                   <span className="inline-flex items-center gap-2">
-                    <School size={15} className="text-purple-400" />
+                    <School size={15} className="text-[var(--forest-soft)]" />
                     {education.institution}
                   </span>
                   <span className="inline-flex items-center gap-2">
-                    <GraduationCap size={15} className="text-blue-400" />
+                    <GraduationCap size={15} className="text-[var(--forest-soft)]" />
                     {/* Editable: add the graduation year in src/lib/site-data.ts */}
                     {education.graduationYear || (
-                      <span className="italic opacity-80">
+                      <span className="italic">
                         Graduation year — add in site-data.ts
                       </span>
                     )}
@@ -59,7 +58,7 @@ export function Education() {
                 </div>
 
                 {education.details ? (
-                  <p className="mt-5 text-[14px] leading-relaxed text-slate-300">
+                  <p className="mt-5 text-[14px] leading-relaxed text-[var(--ink-dim)]">
                     {education.details}
                   </p>
                 ) : null}
