@@ -92,10 +92,16 @@ export const viewport: Viewport = {
   colorScheme: "light dark",
 };
 
+/**
+ * Runs before hydration so the first paint already uses the saved theme.
+ * The `v2` key intentionally differs from the previous build's `ps-theme`,
+ * which defaulted to the OS colour scheme and would otherwise force returning
+ * visitors into the old dark theme instead of the new paper default.
+ */
 const themeScript = `
 (function () {
   try {
-    var stored = localStorage.getItem('ps-theme');
+    var stored = localStorage.getItem('ps-theme-v2');
     var theme = stored === 'light' || stored === 'dark'
       ? stored
       : 'light';

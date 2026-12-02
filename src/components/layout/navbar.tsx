@@ -40,7 +40,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     const next: Theme = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     try {
-      localStorage.setItem("ps-theme", next);
+      localStorage.setItem("ps-theme-v2", next);
     } catch {
       /* storage unavailable — theme still applies for this session */
     }
